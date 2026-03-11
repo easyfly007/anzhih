@@ -1,0 +1,276 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fff5f8;
+  --bg2: #fff0f5;
+  --text: #5a3e4b;
+  --muted: #c0a0b0;
+  --accent: #ff6b9d;
+  --accent2: #c9a0dc;
+  --line: rgba(255, 107, 157, 0.25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255,107,157,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(201,160,220,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  width: 100%;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 0.2s;
+}
+
+/* ── 装饰线 ── */
+.rule {
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  margin: 0 auto 2rem;
+  border-radius: 1px;
+  animation: growLine 0.8s ease forwards 0.5s;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.rule-bottom {
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  margin: 2rem auto 0;
+  border-radius: 1px;
+  animation: growLine 0.8s ease forwards 1.2s;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+/* ── 返回首页 ── */
+.back {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255,107,157,0.2);
+  transition: all 0.3s;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.6s;
+}
+
+.back:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(255,107,157,0.05);
+}
+
+/* ── 文章头部 ── */
+.post-meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.7s;
+}
+
+.post-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: normal;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.8s;
+}
+
+.post-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 auto 2rem;
+  max-width: 250px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.9s;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.divider span {
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+/* ── 文章正文 ── */
+.post-body {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 2;
+  color: #6a4f5a;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 1s;
+}
+
+.post-body p { margin-bottom: 1.5rem; }
+
+.post-body h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  font-weight: normal;
+  color: var(--accent);
+  margin: 2rem 0 1rem;
+}
+
+.post-body h3 {
+  font-size: clamp(1.1rem, 2.8vw, 1.4rem);
+  font-weight: normal;
+  color: var(--text);
+  margin: 1.8rem 0 0.8rem;
+}
+
+.post-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+
+.post-body a:hover { color: var(--accent2); }
+
+.post-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.2rem;
+  margin: 1.5rem 0;
+  color: var(--muted);
+  font-style: italic;
+  background: rgba(255,107,157,0.03);
+  padding: 1rem 1.2rem;
+  border-radius: 0 12px 12px 0;
+}
+
+.post-body code {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85em;
+  background: var(--bg2);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.post-body pre {
+  background: var(--bg2);
+  padding: 1.2rem 1.5rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(255,107,157,0.1);
+}
+
+.post-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.post-body ul, .post-body ol {
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+
+.post-body li { margin-bottom: 0.4rem; }
+
+.post-body img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 15px rgba(255,107,157,0.1);
+}
+
+.post-body strong { color: var(--text); }
+.post-body em { color: var(--accent); font-style: normal; }
+
+/* ── 视频容器 ── */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(255,107,157,0.15);
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+/* 直接 video 标签（非嵌套在 wrapper 里时） */
+.post-body video {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 15px rgba(255,107,157,0.1);
+}
+
+/* ── 底部签名 ── */
+.sig {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 1.1s;
+}
+
+.sig span { color: var(--accent); }
+
+/* ── 动画 ── */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes growLine {
+  to { transform: scaleY(1); }
+}
